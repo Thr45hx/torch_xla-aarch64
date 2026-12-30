@@ -28,7 +28,7 @@ jobs:
           git clone -q --depth 1 -b "$TAG" https://github.com/pytorch/pytorch && cd pytorch && git submodule update --init --depth 1 third_party/fmt && git clone -q --depth 1 -b "$TAG" https://github.com/pytorch/xla xla
           python3 -m venv ~/v && ~/v/bin/pip -q install "torch==$TORCH" --index-url https://download.pytorch.org/whl/cpu && ~/v/bin/pip -q install numpy pyyaml requests setuptools wheel absl-py
           mkdir -p dist build/lib && ~/v/bin/pip -q download --no-deps -d dist "torch==$TORCH" --index-url https://download.pytorch.org/whl/cpu && ls -la dist
-          T=$(~/v/bin/python -c 'import torch,os;print(os.path.dirname(torch.__file__))'); cp -r "$T/include" torch/include; cp "$T"/lib/*.so* build/lib/; ls build/lib
+          T=$(cd ~ && ~/v/bin/python -c 'import torch,os;print(os.path.dirname(torch.__file__))'); cp -r "$T/include" torch/include; cp "$T"/lib/*.so* build/lib/; ls build/lib
           cat > xla/.bazelrc.user <<R
           build --action_env=CC=gcc-11 --action_env=CXX=g++-11 --repo_env=HERMETIC_PYTHON_VERSION=3.12
           build --disk_cache=$HOME/bdc --experimental_disk_cache_gc_max_size=8G --jobs=$(nproc) --local_resources=memory=$(free -m | awk '/Mem/{print int($2*0.9)}')
